@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Priyesh D. , Shopify Developer | Liquid, Theme Customization, Conversion</title>
+
+<!-- SEO -->
+<meta name="description" content="Priyesh D. , Shopify developer with 8+ years building production e-commerce stores. Liquid templating, custom themes, conversion optimization, and storefront performance. Selected work for Autobrush, Label Ruby, Crabby Hunt, Ivy Leaf Skincare." />
+<meta name="author" content="Priyesh D." />
+<meta name="keywords" content="Priyesh, Shopify developer, Shopify theme, Liquid templating, Shopify Plus, conversion optimization, freelance Shopify, portfolio" />
+<meta name="theme-color" content="#0e0e0c" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Priyesh D. , Shopify Developer" />
+<meta property="og:description" content="8+ years building production Shopify stores. Liquid, theme customization, conversion." />
+<meta property="og:site_name" content="Priyesh D. Portfolio" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Priyesh D. , Shopify Developer" />
+<meta name="twitter:description" content="8+ years building production Shopify stores. Liquid, theme customization, conversion." />
+
+<!-- Favicon -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230e0e0c'/%3E%3Ctext x='50' y='70' font-family='Georgia,serif' font-size='62' font-style='italic' font-weight='400' fill='%23e2ff4a' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@300;400;500&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0e0e0c;
+    --bg-2:#15140f;
+    --ink:#f1eee4;
+    --ink-dim:#a8a497;
+    --ink-mute:#6b6859;
+    --line:#2a2823;
+    --accent:#e2ff4a;
+    --accent-2:#ff5b2e;
+    --paper:#ece6d3;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:var(--bg);color:var(--ink);font-family:'Inter Tight',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body{
+    background-image:
+      radial-gradient(1200px 600px at 80% -10%, rgba(226,255,74,.06), transparent 60%),
+      radial-gradient(900px 500px at -10% 30%, rgba(255,91,46,.05), transparent 60%);
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:100;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.35 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.5'/></svg>");
+    opacity:.18;mix-blend-mode:overlay;
+  }
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--accent);color:#0e0e0c}
+
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:22px 38px;
+    backdrop-filter:blur(14px);
+    background:linear-gradient(to bottom, rgba(14,14,12,.7), rgba(14,14,12,0));
+  }
+  .nav .mark{
+    font-family:'Fraunces',serif;font-weight:600;font-style:italic;
+    font-size:22px;letter-spacing:-.02em;
+  }
+  .nav .mark span{color:var(--accent)}
+  .nav ul{display:flex;gap:32px;list-style:none}
+  .nav ul a{
+    font-family:'JetBrains Mono',monospace;font-size:11.5px;
+    color:var(--ink-dim);letter-spacing:.12em;text-transform:uppercase;
+    transition:color .3s;
+  }
+  .nav ul a:hover{color:var(--ink)}
+  .nav .pill{
+    font-family:'JetBrains Mono',monospace;font-size:11px;
+    padding:7px 14px;border:1px solid var(--line);border-radius:999px;
+    color:var(--ink-dim);display:flex;align-items:center;gap:8px;
+  }
+  .nav .pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);animation:pulse 2s infinite}
+  @keyframes pulse{50%{opacity:.4}}
+  @media(max-width:780px){.nav ul,.nav .pill{display:none}}
+
+  .hero{
+    min-height:100vh;padding:140px 38px 60px;position:relative;
+    display:grid;grid-template-columns:1.2fr .8fr;gap:60px;align-items:end;
+  }
+  .hero .tag{
+    font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--accent);margin-bottom:28px;
+    display:flex;align-items:center;gap:14px;
+  }
+  .hero .tag::before{content:"";width:36px;height:1px;background:var(--accent)}
+  .hero h1{
+    font-family:'Fraunces',serif;font-weight:300;
+    font-size:clamp(54px, 9vw, 148px);
+    line-height:.92;letter-spacing:-.04em;
+    margin-bottom:28px;
+  }
+  .hero h1 em{font-style:italic;font-weight:400;color:var(--accent)}
+  .hero h1 .amp{font-style:italic;font-weight:400;color:var(--accent-2);font-family:'Fraunces',serif}
+  .hero .sub{
+    font-size:17px;line-height:1.55;color:var(--ink-dim);max-width:560px;
+    font-weight:300;
+  }
+  .hero .sub strong{color:var(--ink);font-weight:500}
+
+  .hero-right{display:flex;flex-direction:column;gap:28px;padding-bottom:8px}
+  .meta-card{
+    border:1px solid var(--line);padding:22px 24px;border-radius:4px;
+    background:rgba(255,255,255,.015);
+  }
+  .meta-card .label{
+    font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--ink-mute);margin-bottom:12px;
+  }
+  .meta-card .val{
+    font-family:'Fraunces',serif;font-size:30px;font-weight:400;letter-spacing:-.02em;
+  }
+  .meta-card .val small{font-size:14px;color:var(--ink-dim);font-family:'Inter Tight',sans-serif;margin-left:6px}
+  .stack-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .chip{
+    font-family:'JetBrains Mono',monospace;font-size:10.5px;
+    padding:5px 10px;border:1px solid var(--line);border-radius:3px;color:var(--ink-dim);
+  }
+  .chip.lit{border-color:var(--accent);color:var(--accent)}
+
+  .scroll-cue{
+    position:absolute;bottom:32px;left:38px;
+    font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.2em;
+    color:var(--ink-mute);text-transform:uppercase;
+    display:flex;align-items:center;gap:10px;
+  }
+  .scroll-cue::after{content:"";width:50px;height:1px;background:var(--ink-mute);animation:slide 2s infinite}
+  @keyframes slide{0%,100%{transform:scaleX(.4);transform-origin:left}50%{transform:scaleX(1);transform-origin:left}}
+
+  @media(max-width:900px){
+    .hero{grid-template-columns:1fr;gap:40px}
+    .hero-right{margin-top:20px}
+  }
+
+  .strip{
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    padding:18px 0;overflow:hidden;background:var(--bg-2);
+  }
+  .strip-track{
+    display:flex;gap:60px;white-space:nowrap;
+    animation:scroll 38s linear infinite;
+    font-family:'Fraunces',serif;font-style:italic;font-size:34px;
+    color:var(--ink-dim);
+  }
+  .strip-track span:nth-child(odd){color:var(--ink)}
+  .strip-track .dot{color:var(--accent);font-style:normal}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  .section{padding:120px 38px;position:relative}
+  .section-head{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    margin-bottom:80px;gap:40px;flex-wrap:wrap;
+  }
+  .section-num{
+    font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-mute);
+    letter-spacing:.2em;text-transform:uppercase;
+  }
+  .section-title{
+    font-family:'Fraunces',serif;font-weight:300;font-size:clamp(40px,6vw,86px);
+    letter-spacing:-.03em;line-height:1;margin-top:10px;
+  }
+  .section-title em{font-style:italic;color:var(--accent)}
+  .section-kicker{
+    max-width:380px;color:var(--ink-dim);font-size:15px;line-height:1.6;font-weight:300;
+  }
+
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+  .about-grid p{
+    font-family:'Fraunces',serif;font-weight:300;
+    font-size:24px;line-height:1.45;letter-spacing:-.01em;
+    color:var(--ink);
+  }
+  .about-grid p + p{margin-top:24px;font-size:18px;color:var(--ink-dim)}
+  .about-grid p em{color:var(--accent);font-style:italic}
+  .skills-block h3{
+    font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--ink-mute);margin-bottom:20px;
+  }
+  .skill-row{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:18px 0;border-bottom:1px solid var(--line);
+  }
+  .skill-row:last-child{border-bottom:none}
+  .skill-row .name{font-family:'Fraunces',serif;font-size:22px;font-weight:400}
+  .skill-row .yrs{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent)}
+  @media(max-width:900px){.about-grid{grid-template-columns:1fr;gap:50px}}
+
+  .work-list{display:flex;flex-direction:column}
+  .work-item{
+    border-top:1px solid var(--line);
+    padding:42px 0;
+    display:grid;grid-template-columns:60px 1fr 1fr auto;gap:30px;
+    align-items:center;position:relative;
+    transition:padding .4s ease, background .4s ease;
+  }
+  .work-item:last-child{border-bottom:1px solid var(--line)}
+  .work-item:hover{padding-left:28px;padding-right:28px;background:rgba(226,255,74,.025)}
+  .work-item .idx{
+    font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-mute);
+  }
+  .work-item .name{
+    font-family:'Fraunces',serif;font-size:clamp(28px,4vw,52px);font-weight:400;
+    letter-spacing:-.02em;line-height:1;
+  }
+  .work-item:hover .name{font-style:italic;color:var(--accent)}
+  .work-item .desc{color:var(--ink-dim);font-size:14px;line-height:1.5;font-weight:300}
+  .work-item .desc .tech{
+    display:block;margin-top:8px;font-family:'JetBrains Mono',monospace;
+    font-size:10.5px;color:var(--ink-mute);letter-spacing:.08em;
+  }
+  .work-item .platforms{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+  .platform{
+    font-family:'JetBrains Mono',monospace;font-size:10.5px;
+    padding:6px 12px;border:1px solid var(--line);border-radius:999px;
+    color:var(--ink-dim);transition:all .25s;
+    display:flex;align-items:center;gap:6px;
+  }
+  .platform:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+  .platform .arr{transition:transform .25s}
+  .platform:hover .arr{transform:translate(2px,-2px)}
+
+  @media(max-width:900px){
+    .work-item{grid-template-columns:30px 1fr;gap:14px;padding:32px 0}
+    .work-item .desc{grid-column:2}
+    .work-item .platforms{grid-column:2;justify-content:flex-start;margin-top:8px}
+    .work-item:hover{padding-left:14px;padding-right:14px}
+  }
+
+  .stats-band{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  }
+  .stat{padding:48px 30px;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:none}
+  .stat .num{
+    font-family:'Fraunces',serif;font-weight:300;font-size:72px;
+    line-height:1;letter-spacing:-.04em;color:var(--accent);
+  }
+  .stat .num sup{font-size:24px;color:var(--ink);font-weight:400;margin-left:4px;vertical-align:top}
+  .stat .lbl{
+    font-family:'JetBrains Mono',monospace;font-size:11px;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim);
+    margin-top:14px;
+  }
+  @media(max-width:780px){
+    .stats-band{grid-template-columns:repeat(2,1fr)}
+    .stat:nth-child(2){border-right:none}
+    .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  }
+
+  .contact{padding:140px 38px 80px;position:relative}
+  .contact-inner{
+    border:1px solid var(--line);border-radius:6px;
+    padding:80px 60px;text-align:center;position:relative;overflow:hidden;
+    background:linear-gradient(135deg, rgba(226,255,74,.03), rgba(255,91,46,.02));
+  }
+  .contact-inner::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(600px 300px at 50% 0%, rgba(226,255,74,.08), transparent 70%);
+    pointer-events:none;
+  }
+  .contact .tag{
+    font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--accent);margin-bottom:24px;
+  }
+  .contact h2{
+    font-family:'Fraunces',serif;font-weight:300;
+    font-size:clamp(46px,7vw,108px);line-height:.95;letter-spacing:-.04em;
+    margin-bottom:36px;
+  }
+  .contact h2 em{font-style:italic;color:var(--accent)}
+  .contact .cta{
+    display:inline-flex;align-items:center;gap:14px;
+    padding:18px 32px;border:1px solid var(--accent);
+    border-radius:999px;color:var(--accent);
+    font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.16em;
+    text-transform:uppercase;transition:all .3s;
+    background:rgba(226,255,74,.05);
+  }
+  .contact .cta:hover{background:var(--accent);color:#0e0e0c}
+  .contact .cta:hover .arr{transform:translateX(4px)}
+  .contact .cta .arr{transition:transform .3s}
+  .cta-hint{
+    margin-top:18px;font-family:'JetBrains Mono',monospace;font-size:10.5px;
+    letter-spacing:.18em;text-transform:uppercase;color:var(--ink-mute);
+    transition:color .3s;
+  }
+  .cta-hint.copied{color:var(--accent)}
+
+  footer{
+    border-top:1px solid var(--line);padding:38px;
+    display:flex;justify-content:space-between;align-items:center;
+    font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-mute);
+    letter-spacing:.1em;text-transform:uppercase;flex-wrap:wrap;gap:14px;
+  }
+
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity 1s ease, transform 1s ease}
+  .reveal.in{opacity:1;transform:none}
+
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="mark">Priyesh<span>.</span></div>
+  <ul>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#stack">Stack</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="pill">Available for work</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="tag reveal">Shopify Developer, est. 2017</div>
+    <h1 class="reveal">
+      Stores<br>
+      that <em>convert</em> <span class="amp">&amp;</span><br>
+      scale clean.
+    </h1>
+    <p class="sub reveal">
+      I'm <strong>Priyesh D.</strong>, a Shopify developer with <strong>8+ years</strong>
+      shipping production e-commerce stores. Liquid, custom themes, conversion
+      tuning, and a deep respect for storefront speed. The kind of work that
+      quietly turns more visitors into customers.
+    </p>
+  </div>
+
+  <div class="hero-right">
+    <div class="meta-card reveal">
+      <div class="label">Experience</div>
+      <div class="val">08<small>+ years</small></div>
+    </div>
+    <div class="meta-card reveal">
+      <div class="label">Core Stack</div>
+      <div class="stack-row">
+        <span class="chip lit">Shopify</span>
+        <span class="chip lit">Liquid</span>
+        <span class="chip lit">Theme Kit</span>
+        <span class="chip">JavaScript</span>
+        <span class="chip">HTML &amp; CSS</span>
+        <span class="chip">Shopify Plus</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-cue">Scroll</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="strip">
+  <div class="strip-track">
+    <span>Shopify</span><span class="dot">●</span>
+    <span>Liquid</span><span class="dot">●</span>
+    <span>Custom Themes</span><span class="dot">●</span>
+    <span>Conversion Tuning</span><span class="dot">●</span>
+    <span>Storefront API</span><span class="dot">●</span>
+    <span>App Integrations</span><span class="dot">●</span>
+    <span>Checkout Extensions</span><span class="dot">●</span>
+    <span>Core Web Vitals</span><span class="dot">●</span>
+    <span>Shopify</span><span class="dot">●</span>
+    <span>Liquid</span><span class="dot">●</span>
+    <span>Custom Themes</span><span class="dot">●</span>
+    <span>Conversion Tuning</span><span class="dot">●</span>
+    <span>Storefront API</span><span class="dot">●</span>
+    <span>App Integrations</span><span class="dot">●</span>
+    <span>Checkout Extensions</span><span class="dot">●</span>
+    <span>Core Web Vitals</span><span class="dot">●</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="section-head">
+    <div>
+      <div class="section-num reveal">(01) &middot; About</div>
+      <h2 class="section-title reveal">A <em>merchant's</em> ally.</h2>
+    </div>
+    <p class="section-kicker reveal">
+      Eight years of shipping Shopify. Custom themes, Liquid templating,
+      app integrations, and the kind of polish that makes the difference
+      between a store and a brand.
+    </p>
+  </div>
+
+  <div class="about-grid">
+    <div class="reveal">
+      <p>
+        I build Shopify stores that <em>actually sell</em>, fast loading,
+        thoughtfully designed, and tuned for the moments that matter,
+        the product page, the cart, the checkout.
+      </p>
+      <p>
+        Across the past eight years I've delivered storefronts in fashion,
+        leather goods, beauty, and consumer wellness. Some are bootstrapped
+        D2C brands, some are scaled stores doing serious volume. I work
+        the full Shopify stack, from custom theme development and Liquid
+        templating to app integrations, Shopify Plus features, and the
+        performance tuning that keeps checkout abandonment low.
+      </p>
+    </div>
+
+    <div class="skills-block reveal" id="stack">
+      <h3>Capabilities</h3>
+      <div class="skill-row"><span class="name">Shopify (Themes &amp; Customization)</span><span class="yrs">8+ yrs</span></div>
+      <div class="skill-row"><span class="name">Liquid Templating</span><span class="yrs">8+ yrs</span></div>
+      <div class="skill-row"><span class="name">Shopify Plus &amp; Scripts</span><span class="yrs">5+ yrs</span></div>
+      <div class="skill-row"><span class="name">Theme Kit &amp; CLI Workflows</span><span class="yrs">6+ yrs</span></div>
+      <div class="skill-row"><span class="name">App Integrations &amp; APIs</span><span class="yrs">7+ yrs</span></div>
+      <div class="skill-row"><span class="name">Conversion &amp; CRO</span><span class="yrs">5+ yrs</span></div>
+      <div class="skill-row"><span class="name">Core Web Vitals &amp; Speed</span><span class="yrs">6+ yrs</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-band">
+  <div class="stat"><div class="num">08<sup>+</sup></div><div class="lbl">Years shipping</div></div>
+  <div class="stat"><div class="num">25<sup>+</sup></div><div class="lbl">Stores delivered</div></div>
+  <div class="stat"><div class="num">04</div><div class="lbl">Continents reached</div></div>
+  <div class="stat"><div class="num">100<sup>%</sup></div><div class="lbl">Custom, no templates</div></div>
+</div>
+
+<!-- WORK -->
+<section class="section" id="work">
+  <div class="section-head">
+    <div>
+      <div class="section-num reveal">(02) &middot; Selected Work</div>
+      <h2 class="section-title reveal">Stores <em>that shipped.</em></h2>
+    </div>
+    <p class="section-kicker reveal">
+      A selection of live Shopify storefronts. Hover to explore, each
+      one tells its own story.
+    </p>
+  </div>
+
+  <div class="work-list">
+
+    <div class="work-item reveal">
+      <div class="idx">01</div>
+      <div>
+        <div class="name">Autobrush</div>
+      </div>
+      <div class="desc">
+        D2C oral care brand with a U-shaped electric toothbrush. Custom storefront with subscription flows, upsell logic, and a checkout tuned for high-volume conversion.
+        <span class="tech">Shopify, Liquid, Subscriptions, Conversion Tuning</span>
+      </div>
+      <div class="platforms">
+        <a class="platform" href="https://tryautobrush.com/" target="_blank" rel="noopener">Visit Store <span class="arr">↗</span></a>
+      </div>
+    </div>
+
+    <div class="work-item reveal">
+      <div class="idx">02</div>
+      <div>
+        <div class="name">Label Ruby</div>
+      </div>
+      <div class="desc">
+        Premium designer womenswear brand. Sustainable fashion storefront with custom collection architecture, jewellery cross-sells, and a polished mobile-first checkout.
+        <span class="tech">Shopify, Liquid, Custom Theme, Multi-currency</span>
+      </div>
+      <div class="platforms">
+        <a class="platform" href="https://labelruby.com/" target="_blank" rel="noopener">Visit Store <span class="arr">↗</span></a>
+      </div>
+    </div>
+
+    <div class="work-item reveal">
+      <div class="idx">03</div>
+      <div>
+        <div class="name">Crabby Hunt</div>
+      </div>
+      <div class="desc">
+        Premium leather belts and wallets for men. Multi-category storefront with combo offers, clearance flows, and a custom product browsing experience.
+        <span class="tech">Shopify, Liquid, Custom Theme, Multi-region</span>
+      </div>
+      <div class="platforms">
+        <a class="platform" href="https://crabbyhunt.com/" target="_blank" rel="noopener">Visit Store <span class="arr">↗</span></a>
+      </div>
+    </div>
+
+    <div class="work-item reveal">
+      <div class="idx">04</div>
+      <div>
+        <div class="name">Ivy Leaf Skincare</div>
+      </div>
+      <div class="desc">
+        Skincare brand storefront. Clean product narrative, ingredient-led product pages, and a checkout flow designed to build trust and reduce friction.
+        <span class="tech">Shopify, Liquid, Custom Theme, Storytelling Design</span>
+      </div>
+      <div class="platforms">
+        <a class="platform" href="https://www.ivyleafskincare.com/" target="_blank" rel="noopener">Visit Store <span class="arr">↗</span></a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner reveal">
+    <div class="tag">Let's build</div>
+    <h2>Have a store<br>worth <em>scaling?</em></h2>
+    <a class="cta" href="mailto:priyesh.fullstack@gmail.com" id="emailCta" data-email="priyesh.fullstack@gmail.com">
+      <span class="cta-text">priyesh.fullstack@gmail.com</span> <span class="arr">→</span>
+    </a>
+    <div class="cta-hint" id="ctaHint">Click to email, or copy address</div>
+  </div>
+</section>
+
+<footer>
+  <div>© 2026 Priyesh D., Shopify Developer</div>
+  <div>Crafted with care, Shopify / Liquid / Theme Customization</div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', (e) => {
+      const id = a.getAttribute('href');
+      if (id.length > 1) {
+        const t = document.querySelector(id);
+        if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      }
+    });
+  });
+
+  const emailCta = document.getElementById('emailCta');
+  const ctaHint = document.getElementById('ctaHint');
+  if (emailCta) {
+    emailCta.addEventListener('click', async (e) => {
+      const email = emailCta.dataset.email;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(email);
+          ctaHint.textContent = 'Email copied to clipboard ✓';
+          ctaHint.classList.add('copied');
+          setTimeout(() => {
+            ctaHint.textContent = 'Click to email, or copy address';
+            ctaHint.classList.remove('copied');
+          }, 2600);
+        }
+      } catch (err) { /* clipboard blocked, mailto still fires */ }
+    });
+  }
+</script>
+
+</body>
+</html>
